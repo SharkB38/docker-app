@@ -8,12 +8,20 @@ services:
       POSTGRES_PASSWORD: password
     ports:
       - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -d demo -U user"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
 
   app:
     image: demo-app:1.5
     container_name: demo-app
     depends_on:
-      - db
+      db:
+        condition: service_healthy
     ports:
       - "8080:8080"
     environment:
@@ -21,3 +29,6 @@ services:
       APP_VERSION: 1.4.88
       SPRING_DATASOURCE_USERNAME: user
       SPRING_DATASOURCE_PASSWORD: password
+
+volumes:
+  postgres_data:
