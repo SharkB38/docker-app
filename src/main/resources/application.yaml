@@ -2,4 +2,5 @@ server:
   port: 8080
 
 app:
-  name: "docker-test"
+  name: ${APP_NAME:DefaultApp}
+  version: ${APP_VERSION:0.0.1}

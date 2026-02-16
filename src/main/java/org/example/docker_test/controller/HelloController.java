@@ -12,8 +12,11 @@ public class HelloController {
     @Value("${app.name}")
     private String appName;
 
+    @Value("${app.version}")
+    private String version;
+
     @GetMapping("/hello")
     public String hello() {
-        return "Hello from " + appName;
+        return "Hello from " + appName + " v" + version;
     }
 }
