@@ -1,8 +1,8 @@
 package org.example.docker_test.controller;
 
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.example.docker_test.model.User;
-import org.example.docker_test.repository.UserRepository;
 import org.example.docker_test.service.UserService;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+@Slf4j
 @RestController
 @RequestMapping("/api/users")
 @RequiredArgsConstructor
@@ -25,6 +26,7 @@ public class UserController {
 
     @PostMapping
     public User create(@RequestBody User user) {
+        log.info("Creating user id:{} name:{}");
         return userService.createUser(user);
     }
 
