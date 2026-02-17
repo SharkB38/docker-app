@@ -1,5 +1,12 @@
+# -------- STAGE 1: BUILD --------
+FROM gradle:9.3.1-jdk21-corretto AS builder
+WORKDIR /app
+COPY . .
+RUN gradle build -x test
+
+# -------- STAGE 2: RUNTIME --------
 FROM eclipse-temurin:21-jre
 WORKDIR /app
-COPY build/libs/docker_test-0.0.1-SNAPSHOT.jar app.jar
+COPY --from=builder /app/build/libs/*.jar app.jar
 EXPOSE 8080
 ENTRYPOINT ["java", "-jar", "app.jar"]
