@@ -1,7 +1,12 @@
 # -------- STAGE 1: BUILD --------
 FROM gradle:9.3.1-jdk21-corretto AS builder
 WORKDIR /app
-COPY . .
+
+COPY build.gradle settings.gradle .
+COPY gradle ./gradle
+RUN gradle dependencies
+
+COPY src ./src
 RUN gradle build -x test
 
 # -------- STAGE 2: RUNTIME --------

@@ -11,7 +11,19 @@ spring:
     hibernate:
       ddl-auto: update
     show-sql: true
+  data:
+    redis:
+      host: redis
+      port: 6379
+  cache:
+    type: redis
 
 app:
   name: ${APP_NAME:DefaultApp}
   version: ${APP_VERSION:0.0.1}
+
+logging:
+  level:
+    org.springframework.cache: DEBUG
+    org.springframework.data.redis: DEBUG
+    org.springframework.boot.autoconfigure.data.redis: DEBUG
