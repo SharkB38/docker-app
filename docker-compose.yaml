@@ -2,12 +2,10 @@ services:
   db:
     image: postgres:15
     container_name: postgres-db
-    environment:
-      POSTGRES_DB: demo
-      POSTGRES_USER: user
-      POSTGRES_PASSWORD: password
+    env_file:
+      - .env
     ports:
-      - "5432:5432"
+      - "${POSTGRES_PORT}:${REDIS_PORT}"
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
@@ -19,29 +17,38 @@ services:
   redis:
     image: redis:7
     container_name: redis
+    env_file:
+      - .env
     ports:
-      - "6379:6379"
+      - "${REDIS_PORT}:${REDIS_PORT}"
     healthcheck:
-      test: ["CMD", "redis-cli", "ping"]
+      test: ["CMD-SHELL", "redis-cli", "ping"]
       interval: 5s
       timeout: 3s
       retries: 5
 
   app:
-    build:
-      context: .
-      dockerfile: Dockerfile
+    image: sharkb38/myrepo:2.0
     container_name: demo-app
+    env_file:
+      - .env
     depends_on:
       db:
         condition: service_healthy
       redis:
         condition: service_healthy
     ports:
-      - "8080:8080"
-    environment:
-      APP_NAME: DockerTest
-      APP_VERSION: 1.4.88
+      - "${APP_PORT}:${APP_PORT}"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:${APP_PORT}/api/hello || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    deploy:
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 512M
 
 volumes:
   postgres_data:

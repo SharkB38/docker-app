@@ -3,18 +3,17 @@ server:
 
 spring:
   datasource:
-    url: jdbc:postgresql://db:5432/demo
-    username: user
-    password: password
+    url: jdbc:postgresql://db:${POSTGRES_PORT}/${POSTGRES_DB}
+    username: ${POSTGRES_USER}
+    password: ${POSTGRES_PASSWORD}
   jpa:
-    database-platform: org.hibernate.dialect.PostgreSQLDialect
     hibernate:
       ddl-auto: update
     show-sql: true
   data:
     redis:
       host: redis
-      port: 6379
+      port: ${REDIS_PORT}
   cache:
     type: redis
 
